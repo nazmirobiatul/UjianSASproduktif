@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>JavascriptInternal</title>
+</head>
+<body>
+<script>
+		let n = parseInt(prompt("Masukkan jumlah pembeli:"));
+		let hargabuku = 5000;
+		let totalbayar = [];
+		let pendapatan = 0;
+		let diskonKecil = 0;
+		let diskonBesar = 0;
+
+		for (let i = 1; i <= n; i++) {
+		let jumlahbuku = parseInt(prompt(`Pembeli ke-${i}: jumlah buku yang di beli:`));
+		let totalHarga = 0;
+
+		if (jumlahbuku <= 100) { //tidak akan mendapat diskon//
+		totalHarga = jumlahbuku * hargabuku;
+		
+		} else if (jumlahbuku <= 200) {
+		let buku1 = 100 * hargabuku * 0.95; //mendapat diskon 5%//
+		let sisanya = (jumlahbuku - 100) * hargabuku * 0.85;//mendapat diskon 15%//
+		totalHarga = buku1 + sisanya;
+		diskonKecil++;
+		
+		} else {
+		let buku1 = 100 * hargabuku * 0.93;
+		let buku2 = 100 * hargabuku * 0.83;
+		let sisanya = (jumlahbuku - 200) * hargabuku * 0.73;
+		totalHarga = buku1 + buku2 + sisanya;
+		diskonBesar++; }
+
+		pendapatan += totalHarga;
+
+		totalbayar.push({
+		pembeliKe: i,
+		jumlah: jumlahbuku,
+		bayar: totalHarga
+		});
+		}
+
+		let rataRata = n > 0 ? pendapatan / n : 0;
+
+			console.log("========= Transaksi =======");
+			totalbayar.forEach(item => {
+			console.log(`Pembeli ke-${item.pembeliKe}`)
+			console.log(`Jumlah: ${item.jumlah}`)
+			console.log(`Bayar: Rp${item.bayar.toLocaleString('id-ID')}`);
+			});
+		console.table(totalbayar);
+
+		console.log("======== Rekapan =======");
+		console.log(`Pendapatan : Rp${pendapatan.toLocaleString('id-ID')}`);
+		console.log(`Rata-rata Pendapatan : Rp${rataRata.toLocaleString('id-ID')}`);
+		console.log(`Jumlah Pembeli Diskon Kecil: ${diskonKecil}`);
+		console.log(`Jumlah Pembeli Diskon Besar: ${diskonBesar}`);
+
+</script>
+</body>
+</html>
